@@ -53,3 +53,7 @@ desktop.ini
 # Clip chép từ package lợn lòi (menu Beast Hunter ▸ Setup Animals tự tạo lại)
 /Assets/Animation/Animals/Boar/
 /Assets/Animation/Animals/Boar.meta
+
+# Python cache
+__pycache__/
+*.pyc
