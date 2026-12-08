@@ -32,14 +32,6 @@ jobs:
         run: |
           if [ -n "$UNITY_LICENSE" ] && [ -n "$UNITY_EMAIL" ] && [ -n "$UNITY_PASSWORD" ]; then echo "ok=true" >> "$GITHUB_OUTPUT"
           else echo "ok=false" >> "$GITHUB_OUTPUT"; echo "::notice::Unity license secrets not set — EditMode tests skipped."; fi
-      # TẠM: so secret UNITY_LICENSE với file .ulf trên máy (chỉ in mã băm, không lộ nội dung). Gỡ sau khi so.
-      - name: License fingerprint (debug)
-        run: |
-          printf '%s' "$UNITY_LICENSE" | sha256sum | cut -c1-16 | sed 's/^/sha256 as-is: /'
-          printf '%s' "$UNITY_LICENSE" | tr -d '\r' | sha256sum | cut -c1-16 | sed 's/^/sha256 no-CR: /'
-          echo "bytes: $(printf '%s' "$UNITY_LICENSE" | wc -c)  lines: $(printf '%s' "$UNITY_LICENSE" | wc -l)  CR: $(printf '%s' "$UNITY_LICENSE" | tr -cd '\r' | wc -c)"
-          echo "first: $(printf '%s' "$UNITY_LICENSE" | head -c 5 | od -An -c | tr -s ' ')"
-          echo "last: $(printf '%s' "$UNITY_LICENSE" | tail -c 8 | od -An -c | tr -s ' ')"
 
   test:
     name: EditMode tests
