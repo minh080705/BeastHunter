@@ -10,7 +10,8 @@ Theo [Keep a Changelog](https://keepachangelog.com/vi/1.1.0/), phiên bản theo
 - Assembly definitions: `BeastHunter.Runtime`, `BeastHunter.DebugTools`, `BeastHunter.Editor`, `BeastHunter.Tests.EditMode`.
 - `LevelDatabase` (Resources/LevelDatabase.asset): bảng màn chỉnh trong Inspector.
 - EditMode tests: dữ liệu màn, công thức đạn / độ khó, WeaponCatalog.
-- README, CONTRIBUTING, CHANGELOG.
+- README, CONTRIBUTING, CHANGELOG; README tiếng Anh (ảnh, điểm nổi bật, làm cùng AI) + README.vi.md, LICENSE (MIT cho code), CREDITS.md, AGENTS.md.
+- CI bỏ qua job test khi chưa có secret license Unity.
 
 ### Changed
 - Package bên thứ ba gom vào `Assets/ThirdParty/`.

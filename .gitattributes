@@ -37,3 +37,6 @@
 # asset nhị phân do code sinh (terrain, NavMesh, LightingData)
 Assets/Scenes/Hunt/*.asset filter=lfs diff=lfs merge=lfs -text
 *.terrainlayer text eol=lf
+
+# Ảnh / GIF cho README: để ngoài LFS (hiển thị nhanh trên GitHub, không tốn băng thông LFS)
+docs/media/** -filter -diff -merge -text

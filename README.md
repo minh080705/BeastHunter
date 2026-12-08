@@ -1,81 +1,93 @@
 # Beast Hunter
 
-Game **hyper casual bắn tỉa màn dọc** (Unity 6, URP mobile): thợ săn chibi đội da hổ đứng trên tháp săn, vuốt để xoay,
-**giữ** nút để ngắm (ống ngắm / kéo dây cung), **thả** để bắn. 10 màn tăng độ khó nhẹ: thú non cần bảo vệ, bẫy khúc gỗ,
-Hổ Chúa, lợn lòi săn thú non, gấu cướp mồi.
+[![CI](https://github.com/minh080705/BeastHunter/actions/workflows/ci.yml/badge.svg)](https://github.com/minh080705/BeastHunter/actions/workflows/ci.yml)
+![Unity](https://img.shields.io/badge/Unity-6000.6-black?logo=unity)
+![Platform](https://img.shields.io/badge/platform-Android%20(portrait)-3DDC84?logo=android&logoColor=white)
+![License](https://img.shields.io/badge/code-MIT-blue)
 
-| | |
+**A hyper-casual portrait sniper game made with Unity 6 (URP, mobile).** A chibi prehistoric hunter in a sabre-tooth tiger hood
+stands on a wooden hunting tower: **swipe** to look around, **hold** to aim (rifle scope / draw the bow), **release** to shoot.
+Ten hand-tuned levels add baby animals to protect, a falling-log trap, a Boss Tiger, boars hunting the babies and a bear
+stealing your prey.
+
+> 🇻🇳 Tiếng Việt: [README.vi.md](README.vi.md)
+
+![Hunter character — Blender renders](docs/media/hunter_turnaround.png)
+
+| Bow aim — draw strength ring, distance, target colour | Slow-motion kill cam |
 |---|---|
-| Engine | Unity **6000.6.9f1**, URP 17.6, Animation Rigging 6.6, Test Framework 1.8 |
-| Nền tảng | Android (portrait 1080×1920), 120 fps nếu máy hỗ trợ |
-| Nhân vật / vũ khí | Blender 4.x+ (script `bpy` trong `blender/scripts/`) |
+| ![Bow aiming](docs/media/gameplay_bow.png) | ![Kill cam](docs/media/killcam_horse.png) ![Boss Tiger kill cam](docs/media/killcam_boss.png) |
 
-## Bắt đầu
+<sub>Development captures; the current build uses a newer lobby / HUD layout.</sub>
 
-1. Cài [Git LFS](https://git-lfs.com) **trước khi clone** (model, texture, âm thanh nằm trong LFS):
-   ```
-   git lfs install
-   git clone <repo-url>
-   ```
-2. **Import package bên thứ ba** vào `Assets/ThirdParty/` (không có trong repo — giấy phép Asset Store không cho đăng lại,
-   xem bảng dưới). Mở Unity trước khi import thì sẽ có thể báo thiếu asset — bình thường.
-3. Mở bằng Unity Hub đúng phiên bản **6000.6.9f1** (kèm Android Build Support), chạy menu **Beast Hunter ▸ Setup Animals**
-   (tạo lại clip lợn lòi) rồi **Setup Hunt Scene**.
-4. Mở `Assets/Scenes/Hunt.unity` → Play. Game view để tỉ lệ dọc (9:16). Chọn màn: menu **Beast Hunter ▸ Levels**.
+## Highlights
 
-> Scene `Hunt.unity`, prefab nhân vật / thú, UI, sprite đều **sinh bằng code** từ menu **Beast Hunter ▸ …** — sửa tay sẽ mất khi
-> dựng lại. Thứ tự: Setup Project → Setup Weapons → Setup Poses → Setup Animals → Setup Hunt Scene.
+**Character pipeline — 100% procedural in Blender (Python `bpy`)**
+- `blender/scripts/build_hunter.py` builds the whole character from code: lofted body, limbs with elbow / knee edge loops,
+  tiger hood that hugs the head surface, cape, tail, face features — **~3.3k tris, 8 materials, one palette texture**.
+- Same script creates a 23-bone humanoid armature and paints weights; `export_fbx.py` fixes the Blender → Unity axis
+  conversion on export. Rifle, bow (with a `Nock` bone that bends the string) and arrow are generated the same way.
 
-## Package bên thứ ba (tự tải)
+**Aiming & animation (Unity Animation Rigging)**
+- Weapons hang from a chest pivot; **two-bone IK** puts both gloves on the grip — short chibi arms never clip the gun.
+- Custom `SpineAimConstraint` twists spine + chest so the muzzle points exactly at the crosshair
+  (measured error ≤ 0.05° while aiming, ≤ 0.35° during fast 110° sweeps); beyond ±60° the whole body turns in place.
+- Aim poses are **computed in the editor** (analytic IK → `HumanPoseHandler` → muscle curves), layer weights blended with
+  smoothstep instead of Animator transitions to remove hand pops (verified frame-by-frame with a motion recorder).
 
-Tìm trên [Unity Asset Store](https://assetstore.unity.com) theo nhà phát hành, import rồi **đặt đúng đường dẫn** dưới đây
-(code dựng map / thú tìm prefab theo đường dẫn):
+**Gameplay systems**
+- Projectiles fly a straight line from the muzzle to the camera ray and raycast against **current** collider positions —
+  moving animals must be led; bullets pass through foliage, stop on trunks and rocks.
+- **Animal AI** (`AnimalAI`, `AnimalSpawner`): NavMesh steering with turn-rate limits, wander / graze / flee / leave states,
+  spawning hidden from every possible camera angle (27-point visibility sampling), fleeing into the forest edge,
+  predators (boar hunts babies, bear steals wounded prey) with stagger and rescue windows.
+- **Data-driven levels**: `Resources/LevelDatabase.asset` (ScriptableObject) + formulas for ammo and difficulty;
+  each level gets its own seeded mid-field layout baked to its own NavMesh.
+- Juice: scope recoil, slow-motion kill cam, hit flashes, surface-aware impact particles, sticker-style UI, crossfaded music.
 
-| Nhà phát hành | Package | Thư mục trong project | Dùng cho |
-|---|---|---|---|
-| ithappy | Animals FREE | `Assets/ThirdParty/ithappy/Animals_FREE` | hươu, ngựa, hổ |
-| RedCambala | Wild Boar | `Assets/ThirdParty/RedCambala/Animals/WildBoar` | lợn lòi |
-| Blink | Stylized Bear | `Assets/ThirdParty/Blink/Art/Animals/Stylized/Bear` | gấu |
-| BluBlu Games | Low Poly Forest Mini Pack | `Assets/ThirdParty/BluBlu Games/Low Poly Forest Mini Pack` | núi nền |
-| Pandazole | Ultimate Pack (Nature Environment) | `Assets/ThirdParty/Pandazole_Ultimate_Pack` | cây, bụi, đá, cỏ |
-| Lux Art Studios | Vegetation Stylized Pack | `Assets/ThirdParty/Vegetation_Stylized_Pack_ByLuxArtStudios` | cây / bụi nhiều màu |
+**Tooling & engineering**
+- Scenes, prefabs, UI sprites and maps are **generated by editor builders** (`Beast Hunter ▸ …` menus) — reproducible,
+  reviewable in code, no hand-edited scene YAML.
+- Automated play-testing harness (`-bhHunt -bhAuto -bhLevel N`): a bot plays a level in batch mode, writes frames, CSV
+  telemetry (hand speed, muzzle error, foot sliding) and event logs; Python tools turn them into GIFs and reports.
+- Assembly definitions (Runtime / DebugTools / Editor / Tests), EditMode tests, GitHub Actions CI (GameCI), Git LFS.
 
-Repo chỉ chứa material URP / prefab / scene **tham chiếu** tới các package này, không chứa file gốc của chúng.
+## Built with AI
 
-## Cấu trúc
+This project is developed as an **AI-assisted workflow**: I (Minh) own the game design, art direction, level tuning and
+review every change; most code and Blender scripts are written together with **Claude (Anthropic) via Claude Code** — hence
+the `Co-Authored-By` trailers. Design decisions, measurements and conventions live in [CLAUDE.md](CLAUDE.md) /
+[AGENTS.md](AGENTS.md), which act as the project's long-term memory for AI agents.
+
+## Getting started
+
+1. Install [Git LFS](https://git-lfs.com), then clone.
+2. Import the **third-party Asset Store packages** listed in [CREDITS.md](CREDITS.md) into `Assets/ThirdParty/` (they are
+   not redistributed here — their licenses forbid it). Without them the code still compiles and tests pass, but the hunting
+   ground has no animals / vegetation.
+3. Open with Unity **6000.6.9f1** (+ Android Build Support), run **Beast Hunter ▸ Setup Animals**, then **Setup Hunt Scene**.
+4. Open `Assets/Scenes/Hunt.unity` and press Play (portrait 9:16 Game view). Pick a level via **Beast Hunter ▸ Levels**.
+
+## Project layout
 
 ```
-Assets/
-  Scripts/            BeastHunter.Runtime     — gameplay (Game, Animals, Aim, Weapons, Audio)
-  Scripts/Debug/      BeastHunter.DebugTools  — harness quay / chụp tự động (chỉ chạy với tham số -bh…)
-  Editor/             BeastHunter.Editor      — menu dựng scene, prefab, map, UI, âm thanh
-  Tests/EditMode/     BeastHunter.Tests.EditMode
-  Resources/          LevelDatabase, WeaponCatalog, SoundLibrary (dữ liệu chỉnh trong Inspector)
-  Data/Weapons/       WeaponDef (chỉ số vũ khí)
-  Art/, Audio/, Animation/, Prefabs/, Scenes/, Settings/
-  ThirdParty/         package Asset Store — không có trong git, không sửa
-blender/              script dựng nhân vật / vũ khí (.blend, FBX)
-Tools/                script Python: chuẩn hoá âm thanh, báo cáo chuyển động
+Assets/Scripts/         BeastHunter.Runtime     gameplay: Game, Animals, Aim, Weapons, Audio
+Assets/Scripts/Debug/   BeastHunter.DebugTools  automated capture / play-test harness
+Assets/Editor/          BeastHunter.Editor      scene, prefab, map, UI and audio builders
+Assets/Tests/EditMode/  BeastHunter.Tests.EditMode
+Assets/Resources/       LevelDatabase, WeaponCatalog, SoundLibrary (designer data)
+blender/scripts/        procedural character & weapon generation + FBX export
+Tools/                  Python: audio normalisation, motion GIF / report generation
 ```
 
-Chi tiết thiết kế, quy ước toạ độ, số liệu đã đo: xem [CLAUDE.md](CLAUDE.md). AI agent: đọc [AGENTS.md](AGENTS.md) (tóm tắt) rồi CLAUDE.md.
+## Tests & CI
 
-## Chỉnh dữ liệu
+- Unity: **Window ▸ General ▸ Test Runner ▸ EditMode ▸ Run All**.
+- GitHub Actions runs the EditMode tests on every push / PR via [GameCI](https://game.ci). It needs the repository secrets
+  `UNITY_LICENSE`, `UNITY_EMAIL`, `UNITY_PASSWORD`; without them the test job is skipped (not failed).
+  No APK is built in CI because the third-party packages are not in the repository.
 
-| Muốn sửa | Ở đâu |
-|---|---|
-| Màn chơi (số thú, loài, khoảng cách, luật) | `Assets/Resources/LevelDatabase.asset` |
-| Số đạn, tốc độ chạy trốn theo màn | công thức trong `HuntLevels` (`AmmoFor`, `FleeSpeedFor`) |
-| Vũ khí | `Assets/Data/Weapons/*.asset` + `Resources/WeaponCatalog.asset` |
-| Âm lượng / pitch âm thanh | `Assets/Resources/SoundLibrary.asset` |
+## License
 
-## Test & CI
-
-- Trong Editor: **Window ▸ General ▸ Test Runner ▸ EditMode ▸ Run All**.
-- GitHub Actions (`.github/workflows/ci.yml`, [GameCI](https://game.ci)): EditMode tests mỗi push / PR (không cần package
-  bên thứ ba). Repo public không có package nên **không build APK trên CI** — build trên máy có đủ package. Cần secret `UNITY_LICENSE`, `UNITY_EMAIL`, `UNITY_PASSWORD`
-  (xem [hướng dẫn kích hoạt](https://game.ci/docs/github/activation)).
-
-## Đóng góp
-
-Xem [CONTRIBUTING.md](CONTRIBUTING.md). Lịch sử thay đổi: [CHANGELOG.md](CHANGELOG.md).
+Source code (`*.cs`, `*.py`, workflows) is released under the [MIT License](LICENSE). Original art (hunter character,
+weapons, UI sprites) is © Minh, all rights reserved. Third-party assets and audio: see [CREDITS.md](CREDITS.md).

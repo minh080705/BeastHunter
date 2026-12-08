@@ -9,7 +9,7 @@ Repo game **Beast Hunter** (Unity 6000.6.9f1, URP mobile, Android dọc) — ph�
 
 ## Sau khi clone (thiếu gì)
 - `Assets/ThirdParty/` **không có trong repo** (giấy phép Asset Store). Thiếu nó thì scene Hunt mất thú / cây / bụi, nhưng
-  **code vẫn biên dịch và EditMode tests vẫn chạy**. Danh sách package + đường dẫn: [README.md](README.md).
+  **code vẫn biên dịch và EditMode tests vẫn chạy**. Danh sách package + đường dẫn: [CREDITS.md](CREDITS.md).
 - Clip lợn lòi `Assets/Animation/Animals/Boar/` sinh lại bằng menu **Beast Hunter ▸ Setup Animals** (cần package).
 - Ảnh kiểm tra `Screenshots/`, `blender/previews/` không có trong repo — tự sinh lại bằng harness / script.
 
