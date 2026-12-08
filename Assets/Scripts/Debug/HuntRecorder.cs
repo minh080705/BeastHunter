@@ -724,7 +724,7 @@ namespace BeastHunter.DebugTools
                          .Append(',').Append(planted).Append('\n');
             }
             foreach (var a in all) lastSeen[a] = (a.name, a.transform.position, a.State);
-            if (hud == null) hud = FindFirstObjectByType<HuntHud>();
+            if (hud == null) hud = FindAnyObjectByType<HuntHud>();
             if (hud != null && hud.woundPins != null)   // ghim thú bị thương: bao nhiêu cái, cái nào đang chỉ ra mép (thú ngoài khung hình)
             {
                 int pins = hud.woundPins.Count(m => m != null && m.gameObject.activeSelf);

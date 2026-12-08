@@ -96,7 +96,6 @@ namespace BeastHunter.Game
 
         enum Phase { Off, Impact, After }
         Phase phase;
-        bool skip;
         BeastTarget beast;
         LogTrap trap;
         float phaseTime;
@@ -138,7 +137,6 @@ namespace BeastHunter.Game
             if (!ok) return false;
             beast = logTrap != null ? null : target;
             trap = logTrap;
-            skip = false;
             lastPivot = point;
             float sign = Played % 2 == 0 ? 1f : -1f;   // lượn trái / phải xen kẽ
             Played++;
@@ -225,7 +223,6 @@ namespace BeastHunter.Game
         public void Skip()
         {
             if (!Active) return;
-            skip = true;
             End();
         }
 

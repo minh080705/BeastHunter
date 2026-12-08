@@ -57,3 +57,6 @@ desktop.ini
 # Python cache
 __pycache__/
 *.pyc
+
+# Demo của package bên thứ ba đã chuyển ra ngoài Assets (lỗi import trên Unity 6, game không dùng)
+/ThirdPartyUnused/
