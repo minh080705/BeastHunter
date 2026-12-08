@@ -20,7 +20,7 @@ public static class BeastHunterAnimalSetup
 {
     public const string PrefabDir = "Assets/Prefabs/Animals";
     const string CtrlDir = "Assets/Animation/Animals";
-    const string PackRoot = "Assets/ithappy/Animals_FREE";
+    const string PackRoot = "Assets/ThirdParty/ithappy/Animals_FREE";
     public const string AnimalLayerName = "Animal";
 
     public class Def
@@ -43,8 +43,8 @@ public static class BeastHunterAnimalSetup
         public AnimalAI.PreyKind preys;                     // thú săn mồi: lợn lòi → thú non, gấu → thú trưởng thành
     }
 
-    const string BoarRoot = "Assets/RedCambala/Animals/WildBoar";
-    const string BearRoot = "Assets/Blink/Art/Animals/Stylized/Bear";
+    const string BoarRoot = "Assets/ThirdParty/RedCambala/Animals/WildBoar";
+    const string BearRoot = "Assets/ThirdParty/Blink/Art/Animals/Stylized/Bear";
 
     // walk / run: tốc độ trong game (m/s). walkNatural / runNatural: tốc độ "đi" của clip ở timeScale 1, đã hiệu chỉnh trong game
     // bằng HuntRecorder (cột animv của animals.csv: bàn chân chạm đất lùi so với thân; Tools/make_hunt_report.py in tỉ lệ

@@ -22,7 +22,7 @@ using Object = UnityEngine.Object;
 
 public static class BeastHunterMapBuilder
 {
-    public const string DemoScene = "Assets/BluBlu Games/Low Poly Forest Mini Pack/Scenes/Demo.unity";
+    public const string DemoScene = "Assets/ThirdParty/BluBlu Games/Low Poly Forest Mini Pack/Scenes/Demo.unity";
     public const string FoliageLayerName = "Foliage";
     /// <summary>Layer bụi cây: đạn / tên bay xuyên qua, nhưng vẫn che tầm nhìn và NavMesh vẫn tránh (thú không đi xuyên bụi).</summary>
     public const string BushLayerName = "Bush";

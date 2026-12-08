@@ -23,8 +23,8 @@ using Object = UnityEngine.Object;
 
 public static class BeastHunterMeadowBuilder
 {
-    const string PZ = "Assets/Pandazole_Ultimate_Pack/Pandazole Nature Environment Pack/Prefabs/";
-    const string BB = "Assets/BluBlu Games/Low Poly Forest Mini Pack/Prefabs/";
+    const string PZ = "Assets/ThirdParty/Pandazole_Ultimate_Pack/Pandazole Nature Environment Pack/Prefabs/";
+    const string BB = "Assets/ThirdParty/BluBlu Games/Low Poly Forest Mini Pack/Prefabs/";
     const string EnvDir = "Assets/Art/Environment";
     const string TexDir = EnvDir + "/Textures";
     const string MatDir = EnvDir + "/Materials";
@@ -199,7 +199,7 @@ public static class BeastHunterMeadowBuilder
     /// (lá: shader BeastHunter/StylizedFoliage, thân: URP Lit); không sửa gì trong thư mục gói.
     /// </summary>
     const bool UseLuxTrees = true;
-    const string LUX = "Assets/Vegetation_Stylized_Pack_ByLuxArtStudios/Prefabs/Trees/";
+    const string LUX = "Assets/ThirdParty/Vegetation_Stylized_Pack_ByLuxArtStudios/Prefabs/Trees/";
     const string LuxMatDir = MatDir + "/Lux";
     /// <summary>
     /// Cây Lux nhiều màu (tỉ lệ chọn). Giữa bãi: mọi cây Pandazole → bốc ngẫu nhiên từ bảng này (cây to điểm nhấn Tree_22 → J).
@@ -236,7 +236,7 @@ public static class BeastHunterMeadowBuilder
     /// </summary>
     const bool UseLuxBushes = true;
     const float LuxBushLift = 1.12f;
-    const string LUXB = "Assets/Vegetation_Stylized_Pack_ByLuxArtStudios/Prefabs/Bushes/";
+    const string LUXB = "Assets/ThirdParty/Vegetation_Stylized_Pack_ByLuxArtStudios/Prefabs/Bushes/";
     /// <summary>Bụi Pandazole → bụi Lux (A, B lá xanh; D xanh có hoa hồng; C ô liu có hoa không dùng).</summary>
     static readonly Dictionary<string, string> LuxBushes = new Dictionary<string, string>
     {
@@ -256,7 +256,7 @@ public static class BeastHunterMeadowBuilder
     /// Backups/2026-12-07_truoc_toi_uu_cay). Chỉ reimport ảnh còn lớn hơn.</summary>
     static void LimitLuxTextures()
     {
-        foreach (var guid in AssetDatabase.FindAssets("t:Texture2D", new[] { "Assets/Vegetation_Stylized_Pack_ByLuxArtStudios/Textures" }))
+        foreach (var guid in AssetDatabase.FindAssets("t:Texture2D", new[] { "Assets/ThirdParty/Vegetation_Stylized_Pack_ByLuxArtStudios/Textures" }))
         {
             var ti = AssetImporter.GetAtPath(AssetDatabase.GUIDToAssetPath(guid)) as TextureImporter;
             if (ti == null) continue;

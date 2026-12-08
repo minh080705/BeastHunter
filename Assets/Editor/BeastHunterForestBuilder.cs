@@ -17,10 +17,10 @@ using Object = UnityEngine.Object;
 public static class BeastHunterForestBuilder
 {
     public const string HuntDir = "Assets/Scenes/Hunt";
-    const string BB = "Assets/BluBlu Games/Low Poly Forest Mini Pack/Prefabs/";
-    const string PZ = "Assets/Pandazole_Ultimate_Pack/Pandazole Nature Environment Pack/Prefabs/";
-    const string PandaMatPath = "Assets/Pandazole_Ultimate_Pack/Pandazole Nature Environment Pack/Materials/PandaMat.mat";
-    const string LayerDir = "Assets/BluBlu Games/Low Poly Forest Mini Pack/Textures/TerrainLayers/";
+    const string BB = "Assets/ThirdParty/BluBlu Games/Low Poly Forest Mini Pack/Prefabs/";
+    const string PZ = "Assets/ThirdParty/Pandazole_Ultimate_Pack/Pandazole Nature Environment Pack/Prefabs/";
+    const string PandaMatPath = "Assets/ThirdParty/Pandazole_Ultimate_Pack/Pandazole Nature Environment Pack/Materials/PandaMat.mat";
+    const string LayerDir = "Assets/ThirdParty/BluBlu Games/Low Poly Forest Mini Pack/Textures/TerrainLayers/";
 
     public static readonly Vector3 TerrainOrigin = new Vector3(-200f, -15f, -70f);
     public static readonly Vector3 TerrainSize = new Vector3(400f, 75f, 420f);
