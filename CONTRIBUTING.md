@@ -36,4 +36,6 @@
 ## Asset bên thứ ba
 
 - Đặt trong `Assets/ThirdParty/<Nhà phát hành>/…`, không sửa file gốc (material URP riêng để ở `Assets/Art/...`).
-- Ghi tên package + giấy phép vào CHANGELOG khi thêm mới.
+- `Assets/ThirdParty/` **không đưa lên git** (repo public; giấy phép Asset Store cấm đăng lại). Không chép file của package
+  (mesh, texture, clip) ra ngoài thư mục đó — cần bản sửa thì sinh bằng code lúc Setup (như clip lợn lòi).
+- Thêm package mới: ghi vào bảng trong README + CHANGELOG.

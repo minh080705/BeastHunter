@@ -1,4 +1,5 @@
-# CI: chạy EditMode tests mỗi push / PR; build Android (APK) khi push lên main hoặc chạy tay.
+# CI: chạy EditMode tests mỗi push / PR. Không build APK: repo public không chứa package Asset Store (Assets/ThirdParty),
+# thiếu chúng thì bản build thiếu thú / cây — build trên máy có đủ package.
 # Cần 3 secret (Settings ▸ Secrets and variables ▸ Actions): UNITY_LICENSE (nội dung file .ulf), UNITY_EMAIL, UNITY_PASSWORD.
 # Hướng dẫn lấy license: https://game.ci/docs/github/activation
 name: CI
@@ -53,45 +54,3 @@ jobs:
         with:
           name: test-results
           path: ${{ steps.tests.outputs.artifactsPath }}
-
-  build-android:
-    name: Build Android
-    needs: test
-    if: github.event_name != 'pull_request'
-    runs-on: ubuntu-latest
-    steps:
-      - uses: jlumbroso/free-disk-space@v1.3.1
-        with:
-          android: false
-          large-packages: false
-
-      - uses: actions/checkout@v4
-        with:
-          fetch-depth: 0   # versioning: Semantic đọc tag git
-      - name: List LFS files
-        run: git lfs ls-files -l | cut -d' ' -f1 | sort > .lfs-assets-id
-      - uses: actions/cache@v4
-        with:
-          path: .git/lfs
-          key: lfs-${{ hashFiles('.lfs-assets-id') }}
-          restore-keys: lfs-
-      - run: git lfs pull
-
-      - uses: actions/cache@v4
-        with:
-          path: Library
-          key: Library-Android-${{ hashFiles('Assets/**', 'Packages/**', 'ProjectSettings/**') }}
-          restore-keys: Library-Android-
-
-      - uses: game-ci/unity-builder@v4
-        with:
-          targetPlatform: Android
-          androidExportType: androidPackage
-          buildName: BeastHunter
-          versioning: Semantic
-
-      - uses: actions/upload-artifact@v4
-        with:
-          name: BeastHunter-Android
-          path: build/Android
-          retention-days: 14

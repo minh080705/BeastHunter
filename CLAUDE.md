@@ -21,7 +21,7 @@
 ```
 D:\Unity Projects\Beast Hunter\        (Unity 6000.6.9f1, URP 17.6, Animation Rigging 6.6)
   CLAUDE.md, README.md, CONTRIBUTING.md, CHANGELOG.md
-  .github/workflows/ci.yml       # GameCI: EditMode tests mỗi push / PR, build Android khi push main
+  .github/workflows/ci.yml       # GameCI: EditMode tests mỗi push / PR (không build — repo thiếu package bên thứ ba)
   .gitattributes                 # Git LFS (fbx, png, wav, ogg, blend…), UnityYAMLMerge cho scene / prefab
   blender/
     scripts/build_hunter.py    # mesh + material + armature + weights → blender/hunter.blend
@@ -334,7 +334,7 @@ Principled BSDF, màu trơn, Roughness ~0.6. Texture lông thú để sau (Textu
 - **Nút kiểu Sticker** (`CreateStickerCircle` / `CreateStickerPill` / `MakeButton` trong `BeastHunterHuntSetup`): một màu mực `Ink` cho mọi viền; màu theo vai trò — vàng = hành động chính (nút bắn, MÀN TIẾP — "thở" nhẹ), xanh dương = phụ (CHƠI LẠI), đỏ = huỷ; nút chữ = `Shadow` (9-slice mực lệch xuống `StickerLift` 12) + `Face` (9-slice viền 44 px) + chữ trắng viền mực + bóng cứng; `StickerPress` (chạm: lún bằng bóng trong 60 ms + co 95%, nhả bật lại 100 ms; thời gian thật).
 - Mỗi MonoBehaviour phải ở file cùng tên (Unity mới gắn vào scene được).
 - **Assembly (asmdef):** `BeastHunter.Runtime` (Assets/Scripts, trừ Debug) ← `BeastHunter.DebugTools` (Scripts/Debug) ← `BeastHunter.Editor` (Assets/Editor, chỉ Editor); `BeastHunter.Tests.EditMode` (Assets/Tests). Runtime **không** được tham chiếu DebugTools / Editor. File lớn tách `partial class` theo phần (`BeastHunterMeadowBuilder.Lux|Layouts|Environment|Platform|Navigation.cs`, `BeastHunterHuntSetup.Sprites.cs`, `AnimalSpawner.Vision.cs`) — partial MonoBehaviour: file chính vẫn mang tên class.
-- **Git:** nhánh `main` + nhánh tính năng, commit nhỏ; asset nhị phân qua LFS (`.gitattributes`). `Screenshots/`, `blender/previews/` không đưa lên git. Không giữ thư mục backup — muốn quay lại thì dùng lịch sử git.
+- **Git:** nhánh `main` + nhánh tính năng, commit nhỏ; asset nhị phân qua LFS (`.gitattributes`). `Screenshots/`, `blender/previews/` không đưa lên git. Repo **public** (github.com/minh080705/BeastHunter): `Assets/ThirdParty/` + clip chép từ package (`Animation/Animals/Boar/`) bị ignore — giấy phép Asset Store; CI chỉ chạy test, không build APK. Không giữ thư mục backup — muốn quay lại thì dùng lịch sử git.
 
 ## AI thú (scene Hunt)
 

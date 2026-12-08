@@ -46,3 +46,10 @@ crashlytics-build.properties
 Thumbs.db
 desktop.ini
 /.claude/settings.local.json
+
+# Package Asset Store: giấy phép không cho đăng lại file gốc — mỗi người tự import vào Assets/ThirdParty/ (xem README)
+/Assets/ThirdParty/
+/Assets/ThirdParty.meta
+# Clip chép từ package lợn lòi (menu Beast Hunter ▸ Setup Animals tự tạo lại)
+/Assets/Animation/Animals/Boar/
+/Assets/Animation/Animals/Boar.meta

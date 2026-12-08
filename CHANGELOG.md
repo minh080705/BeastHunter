@@ -6,7 +6,7 @@ Theo [Keep a Changelog](https://keepachangelog.com/vi/1.1.0/), phiên bản theo
 ## [Unreleased]
 
 ### Added
-- Git + Git LFS, `.gitignore` / `.gitattributes` chuẩn Unity, GitHub Actions (GameCI: EditMode tests, build Android).
+- Git + Git LFS, `.gitignore` / `.gitattributes` chuẩn Unity, GitHub Actions (GameCI: EditMode tests).
 - Assembly definitions: `BeastHunter.Runtime`, `BeastHunter.DebugTools`, `BeastHunter.Editor`, `BeastHunter.Tests.EditMode`.
 - `LevelDatabase` (Resources/LevelDatabase.asset): bảng màn chỉnh trong Inspector.
 - EditMode tests: dữ liệu màn, công thức đạn / độ khó, WeaponCatalog.
@@ -18,6 +18,8 @@ Theo [Keep a Changelog](https://keepachangelog.com/vi/1.1.0/), phiên bản theo
 
 ### Removed
 - Thư mục `Backups/` (thay bằng lịch sử git).
+- Package Asset Store (`Assets/ThirdParty/`) và clip lợn lòi chép từ package khỏi repo (repo public) — tự import, xem README.
+- Job build Android trên CI (cần package bên thứ ba).
 
 ## [0.1.0] — 2026-12-08
 

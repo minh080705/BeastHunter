@@ -17,11 +17,30 @@ Hổ Chúa, lợn lòi săn thú non, gấu cướp mồi.
    git lfs install
    git clone <repo-url>
    ```
-2. Mở bằng Unity Hub đúng phiên bản **6000.6.9f1** (kèm Android Build Support).
-3. Mở `Assets/Scenes/Hunt.unity` → Play. Game view để tỉ lệ dọc (9:16). Chọn màn: menu **Beast Hunter ▸ Levels**.
+2. **Import package bên thứ ba** vào `Assets/ThirdParty/` (không có trong repo — giấy phép Asset Store không cho đăng lại,
+   xem bảng dưới). Mở Unity trước khi import thì sẽ có thể báo thiếu asset — bình thường.
+3. Mở bằng Unity Hub đúng phiên bản **6000.6.9f1** (kèm Android Build Support), chạy menu **Beast Hunter ▸ Setup Animals**
+   (tạo lại clip lợn lòi) rồi **Setup Hunt Scene**.
+4. Mở `Assets/Scenes/Hunt.unity` → Play. Game view để tỉ lệ dọc (9:16). Chọn màn: menu **Beast Hunter ▸ Levels**.
 
 > Scene `Hunt.unity`, prefab nhân vật / thú, UI, sprite đều **sinh bằng code** từ menu **Beast Hunter ▸ …** — sửa tay sẽ mất khi
 > dựng lại. Thứ tự: Setup Project → Setup Weapons → Setup Poses → Setup Animals → Setup Hunt Scene.
+
+## Package bên thứ ba (tự tải)
+
+Tìm trên [Unity Asset Store](https://assetstore.unity.com) theo nhà phát hành, import rồi **đặt đúng đường dẫn** dưới đây
+(code dựng map / thú tìm prefab theo đường dẫn):
+
+| Nhà phát hành | Package | Thư mục trong project | Dùng cho |
+|---|---|---|---|
+| ithappy | Animals FREE | `Assets/ThirdParty/ithappy/Animals_FREE` | hươu, ngựa, hổ |
+| RedCambala | Wild Boar | `Assets/ThirdParty/RedCambala/Animals/WildBoar` | lợn lòi |
+| Blink | Stylized Bear | `Assets/ThirdParty/Blink/Art/Animals/Stylized/Bear` | gấu |
+| BluBlu Games | Low Poly Forest Mini Pack | `Assets/ThirdParty/BluBlu Games/Low Poly Forest Mini Pack` | núi nền |
+| Pandazole | Ultimate Pack (Nature Environment) | `Assets/ThirdParty/Pandazole_Ultimate_Pack` | cây, bụi, đá, cỏ |
+| Lux Art Studios | Vegetation Stylized Pack | `Assets/ThirdParty/Vegetation_Stylized_Pack_ByLuxArtStudios` | cây / bụi nhiều màu |
+
+Repo chỉ chứa material URP / prefab / scene **tham chiếu** tới các package này, không chứa file gốc của chúng.
 
 ## Cấu trúc
 
@@ -34,7 +53,7 @@ Assets/
   Resources/          LevelDatabase, WeaponCatalog, SoundLibrary (dữ liệu chỉnh trong Inspector)
   Data/Weapons/       WeaponDef (chỉ số vũ khí)
   Art/, Audio/, Animation/, Prefabs/, Scenes/, Settings/
-  ThirdParty/         package Asset Store — không sửa
+  ThirdParty/         package Asset Store — không có trong git, không sửa
 blender/              script dựng nhân vật / vũ khí (.blend, FBX)
 Tools/                script Python: chuẩn hoá âm thanh, báo cáo chuyển động
 ```
@@ -53,8 +72,8 @@ Chi tiết thiết kế, quy ước toạ độ, số liệu đã đo: xem [CLAU
 ## Test & CI
 
 - Trong Editor: **Window ▸ General ▸ Test Runner ▸ EditMode ▸ Run All**.
-- GitHub Actions (`.github/workflows/ci.yml`, [GameCI](https://game.ci)): EditMode tests mỗi push / PR; build APK Android khi
-  push lên `main` (tải ở tab Actions ▸ Artifacts). Cần secret `UNITY_LICENSE`, `UNITY_EMAIL`, `UNITY_PASSWORD`
+- GitHub Actions (`.github/workflows/ci.yml`, [GameCI](https://game.ci)): EditMode tests mỗi push / PR (không cần package
+  bên thứ ba). Repo public không có package nên **không build APK trên CI** — build trên máy có đủ package. Cần secret `UNITY_LICENSE`, `UNITY_EMAIL`, `UNITY_PASSWORD`
   (xem [hướng dẫn kích hoạt](https://game.ci/docs/github/activation)).
 
 ## Đóng góp
