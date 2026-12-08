@@ -50,7 +50,7 @@ stealing your prey.
   reviewable in code, no hand-edited scene YAML.
 - Automated play-testing harness (`-bhHunt -bhAuto -bhLevel N`): a bot plays a level in batch mode, writes frames, CSV
   telemetry (hand speed, muzzle error, foot sliding) and event logs; Python tools turn them into GIFs and reports.
-- Assembly definitions (Runtime / DebugTools / Editor / Tests), EditMode tests, GitHub Actions CI (GameCI), Git LFS.
+- Assembly definitions (Runtime / DebugTools / Editor / Tests), EditMode tests, Git LFS.
 
 ## Built with AI
 
@@ -81,14 +81,11 @@ blender/scripts/        procedural character & weapon generation + FBX export
 Tools/                  Python: audio normalisation, motion GIF / report generation
 ```
 
-## Tests & CI
+## Tests
 
 - Unity: **Window ▸ General ▸ Test Runner ▸ EditMode ▸ Run All**.
-- A GitHub Actions workflow runs the EditMode tests via [GameCI](https://game.ci) (currently manual-only, Actions ▸ CI ▸ Run workflow, while CI licensing for Unity 6 Personal is sorted out). It needs the repository secrets
-  `UNITY_LICENSE`, `UNITY_EMAIL`, `UNITY_PASSWORD`; without them the test job is skipped (not failed).
-  No APK is built in CI because the third-party packages are not in the repository.
 
 ## License
 
-Source code (`*.cs`, `*.py`, workflows) is released under the [MIT License](LICENSE). Original art (hunter character,
+Source code (`*.cs`, `*.py`) is released under the [MIT License](LICENSE). Original art (hunter character,
 weapons, UI sprites) is © Minh, all rights reserved. Third-party assets and audio: see [CREDITS.md](CREDITS.md).

@@ -22,7 +22,6 @@
 D:\Unity Projects\Beast Hunter\        (Unity 6000.6.9f1, URP 17.6, Animation Rigging 6.6)
   CLAUDE.md, AGENTS.md (tóm tắt cho AI agent khác — giữ khớp với file này), README.md (tiếng Anh, showcase cho CV — ảnh ở docs/media, ngoài LFS; chỉ bản tiếng Anh), CREDITS.md (giấy phép, package bên thứ ba, nguồn âm thanh), LICENSE (MIT cho code), CONTRIBUTING.md, CHANGELOG.md
   .vsconfig                      # Visual Studio workload Unity — package ide.visualstudio tự sinh, giữ nguyên
-  .github/workflows/ci.yml       # GameCI: EditMode tests — TẠM chỉ chạy tay (license .ulf bị từ chối "TimeStamp validation failed") (không build — repo thiếu package bên thứ ba)
   .gitattributes                 # Git LFS (fbx, png, wav, ogg, blend…), UnityYAMLMerge cho scene / prefab
   blender/
     scripts/build_hunter.py    # mesh + material + armature + weights → blender/hunter.blend
@@ -335,7 +334,7 @@ Principled BSDF, màu trơn, Roughness ~0.6. Texture lông thú để sau (Textu
 - **Nút kiểu Sticker** (`CreateStickerCircle` / `CreateStickerPill` / `MakeButton` trong `BeastHunterHuntSetup`): một màu mực `Ink` cho mọi viền; màu theo vai trò — vàng = hành động chính (nút bắn, MÀN TIẾP — "thở" nhẹ), xanh dương = phụ (CHƠI LẠI), đỏ = huỷ; nút chữ = `Shadow` (9-slice mực lệch xuống `StickerLift` 12) + `Face` (9-slice viền 44 px) + chữ trắng viền mực + bóng cứng; `StickerPress` (chạm: lún bằng bóng trong 60 ms + co 95%, nhả bật lại 100 ms; thời gian thật).
 - Mỗi MonoBehaviour phải ở file cùng tên (Unity mới gắn vào scene được).
 - **Assembly (asmdef):** `BeastHunter.Runtime` (Assets/Scripts, trừ Debug) ← `BeastHunter.DebugTools` (Scripts/Debug) ← `BeastHunter.Editor` (Assets/Editor, chỉ Editor); `BeastHunter.Tests.EditMode` (Assets/Tests). Runtime **không** được tham chiếu DebugTools / Editor. File lớn tách `partial class` theo phần (`BeastHunterMeadowBuilder.Lux|Layouts|Environment|Platform|Navigation.cs`, `BeastHunterHuntSetup.Sprites.cs`, `AnimalSpawner.Vision.cs`) — partial MonoBehaviour: file chính vẫn mang tên class.
-- **Git:** nhánh `main` + nhánh tính năng, commit nhỏ; asset nhị phân qua LFS (`.gitattributes`). `Screenshots/`, `blender/previews/` không đưa lên git. Repo **public** (github.com/minh080705/BeastHunter): `Assets/ThirdParty/` + clip chép từ package (`Animation/Animals/Boar/`) bị ignore — giấy phép Asset Store; CI chỉ chạy test (tự bỏ qua khi chưa có secret license Unity), không build APK. Không giữ thư mục backup — muốn quay lại thì dùng lịch sử git.
+- **Git:** nhánh `main` + nhánh tính năng, commit nhỏ; asset nhị phân qua LFS (`.gitattributes`). `Screenshots/`, `blender/previews/` không đưa lên git. Repo **public** (github.com/minh080705/BeastHunter): `Assets/ThirdParty/` + clip chép từ package (`Animation/Animals/Boar/`) bị ignore — giấy phép Asset Store; không có CI (đã bỏ GitHub Actions / GameCI: license Unity 6 Personal `.ulf` bị máy chủ Unity từ chối trên CI — "TimeStamp validation failed"); test chạy tay trong Unity Test Runner. Không giữ thư mục backup — muốn quay lại thì dùng lịch sử git.
 
 ## AI thú (scene Hunt)
 

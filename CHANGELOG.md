@@ -5,6 +5,9 @@ Theo [Keep a Changelog](https://keepachangelog.com/vi/1.1.0/), phiên bản theo
 
 ## [Unreleased]
 
+### Removed
+- CI GitHub Actions (GameCI): license Unity 6 Personal (`.ulf`) bị máy chủ Unity từ chối trên CI ("TimeStamp validation failed"). Test chạy trong Unity Test Runner.
+
 ## [0.2.0] — 2026-12-08
 
 Bản APK đầu tiên phát hành thử (GitHub Releases).

@@ -2,7 +2,7 @@
 
 ## Git
 
-- `main` luôn chạy được. Làm việc trên nhánh `feature/<tên>`, `fix/<tên>` → Pull Request → CI xanh → merge.
+- `main` luôn chạy được. Làm việc trên nhánh `feature/<tên>`, `fix/<tên>` → Pull Request → EditMode tests xanh (Unity Test Runner) → merge.
 - Commit nhỏ, tiêu đề tiếng Anh ngắn ở thể mệnh lệnh (`Add bear stagger animation`), thân giải thích *vì sao* nếu cần.
 - Asset nhị phân (fbx, png, wav, ogg, blend…) tự đi qua **Git LFS** theo `.gitattributes` — kiểm tra `git lfs install` đã chạy.
 - **Scene / prefab dễ xung đột**: báo trước trong nhóm khi sửa `Hunt.unity` hoặc prefab dùng chung. Scene Hunt sinh bằng code →
