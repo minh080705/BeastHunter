@@ -21,8 +21,6 @@ stealing your prey.
 
 <sub>Click any clip for the full video.</sub>
 
-![Hunter character — Blender renders](docs/media/hunter_turnaround.png)
-
 ## Highlights
 
 **Character pipeline — 100% procedural in Blender (Python `bpy`)**
