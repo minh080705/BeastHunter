@@ -16,7 +16,7 @@ public static partial class BeastHunterMeadowBuilder
     // ------------------------------------------------------------ Thử cây gói Vegetation Stylized Kit (Lux Art Studios)
     /// <summary>
     /// true = cây giữa bãi đổi hết sang cây gói Lux nhiều màu, rừng viền chỉ <see cref="LuxForestShare"/> là cây Lux
-    /// (bảng <see cref="LuxTreePalette"/>); false = cây Pandazole như cũ (backup: Backups/2026-12-07_truoc_cay_Lux).
+    /// (bảng <see cref="LuxTreePalette"/>); false = cây Pandazole như cũ.
     /// Material gốc của gói là shader built-in (hồng trong URP) → bản URP riêng ở Art/Environment/Materials/Lux
     /// (lá: shader BeastHunter/StylizedFoliage, thân: URP Lit); không sửa gì trong thư mục gói.
     /// </summary>
@@ -52,7 +52,7 @@ public static partial class BeastHunterMeadowBuilder
     /// <summary>
     /// true = thay bụi Pandazole ở CỤM GIỮA BÃI (chỗ người chơi nhìn rõ) bằng bụi gói Lux theo bảng (hàng bụi bìa rừng, bụi dưới tán,
     /// chân bệ giữ Pandazole — bụi Lux ~2.3k tris / bụi, 377 bụi Lux = ~870k tris, quá nặng cho mobile) — bảng
-    /// <see cref="LuxBushes"/>; false = bụi Pandazole (backup: Backups/2026-12-07_cay_Lux_truoc_bui_Lux).
+    /// <see cref="LuxBushes"/>; false = bụi Pandazole.
     /// Bụi Lux thấp, bè và không có collider → giữ đúng cao + bề ngang của bụi cũ (scale ngang riêng), thêm collider khối lồi
     /// (mesh LOD0) ở layer Bush: che tầm nhìn thú, chặn đường NavMesh, đạn xuyên qua — như bụi Pandazole.
     /// </summary>
@@ -74,8 +74,8 @@ public static partial class BeastHunterMeadowBuilder
     /// <summary>Kích thước tối đa texture gói Lux (gốc 2048 — ở 30–120 m không thấy khác, tiết kiệm ~4× bộ nhớ GPU).</summary>
     const int LuxTextureMax = 1024;
 
-    /// <summary>Giảm texture gói Lux xuống <see cref="LuxTextureMax"/> (sửa import setting — backup .meta gốc:
-    /// Backups/2026-12-07_truoc_toi_uu_cay). Chỉ reimport ảnh còn lớn hơn.</summary>
+    /// <summary>Giảm texture gói Lux xuống <see cref="LuxTextureMax"/> (sửa import setting của gói;
+    /// .meta gốc xem lịch sử git). Chỉ reimport ảnh còn lớn hơn.</summary>
     static void LimitLuxTextures()
     {
         foreach (var guid in AssetDatabase.FindAssets("t:Texture2D", new[] { "Assets/ThirdParty/Vegetation_Stylized_Pack_ByLuxArtStudios/Textures" }))
