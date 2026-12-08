@@ -10,8 +10,6 @@ stands on a wooden hunting tower: **swipe** to look around, **hold** to aim (rif
 Ten hand-tuned levels add baby animals to protect, a falling-log trap, a Boss Tiger, boars hunting the babies and a bear
 stealing your prey.
 
-> 🇻🇳 Tiếng Việt: [README.vi.md](README.vi.md)
-
 **▶ Play it:** download the Android APK from [Releases](https://github.com/minh080705/BeastHunter/releases/latest)
 (Android 8.0+, allow "Install unknown apps"). Build it yourself: [docs/BUILD.md](docs/BUILD.md).
 

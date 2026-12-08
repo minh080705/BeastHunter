@@ -20,7 +20,7 @@
 
 ```
 D:\Unity Projects\Beast Hunter\        (Unity 6000.6.9f1, URP 17.6, Animation Rigging 6.6)
-  CLAUDE.md, AGENTS.md (tóm tắt cho AI agent khác — giữ khớp với file này), README.md (tiếng Anh, showcase cho CV — ảnh ở docs/media, ngoài LFS), README.vi.md, CREDITS.md (giấy phép, package bên thứ ba, nguồn âm thanh), LICENSE (MIT cho code), CONTRIBUTING.md, CHANGELOG.md
+  CLAUDE.md, AGENTS.md (tóm tắt cho AI agent khác — giữ khớp với file này), README.md (tiếng Anh, showcase cho CV — ảnh ở docs/media, ngoài LFS; chỉ bản tiếng Anh), CREDITS.md (giấy phép, package bên thứ ba, nguồn âm thanh), LICENSE (MIT cho code), CONTRIBUTING.md, CHANGELOG.md
   .vsconfig                      # Visual Studio workload Unity — package ide.visualstudio tự sinh, giữ nguyên
   .github/workflows/ci.yml       # GameCI: EditMode tests mỗi push / PR (không build — repo thiếu package bên thứ ba)
   .gitattributes                 # Git LFS (fbx, png, wav, ogg, blend…), UnityYAMLMerge cho scene / prefab
