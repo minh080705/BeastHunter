@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9299ff04a9301b547aac2dfdecd9e7d8, type: 3}
+  m_Name: Rifle
+  m_EditorClassIdentifier: Assembly-CSharp::BeastHunter.Weapons.WeaponDef
+  id: Rifle
+  displayName: RIFLE
+  prefab: {fileID: 864645047553994869, guid: c48ee2330c6cdf94dbbb2a599739249d, type: 3}
+  icon: {fileID: 21300000, guid: d61c868e5af6f12449242d4b6ee44582, type: 3}
+  showcase: {fileID: 21300000, guid: 4f7ddba1f66861a43b76f41fba2a81c2, type: 3}
+  power: 1
+  magazine: 5
+  cooldown: 0.8
+  reloadTime: 1.6
+  zoomFov: 12
+  projectileSpeed: 360
+  recoil: 1.2
+  unlockLevel: 1
+  price: 0

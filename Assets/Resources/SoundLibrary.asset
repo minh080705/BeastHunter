@@ -1,0 +1,63 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4116a3a2049d49a40b11156cc4c5b604, type: 3}
+  m_Name: SoundLibrary
+  m_EditorClassIdentifier: Assembly-CSharp::BeastHunter.Audio.SoundLibrary
+  entries:
+  - id: 1
+    clips:
+    - {fileID: 8300000, guid: ef3ba78eadea4d94b8daf82ecc50d5a9, type: 3}
+    volume: 0.9
+    pitch: {x: 0.96, y: 1.04}
+    minInterval: 0.05
+    syncTime: -1
+    maxFitPitch: 1.15
+  - id: 2
+    clips:
+    - {fileID: 8300000, guid: 601c94e17688f454cb09aa75c307fe1e, type: 3}
+    volume: 1
+    pitch: {x: 0.95, y: 1.05}
+    minInterval: 0.05
+    syncTime: -1
+    maxFitPitch: 1.15
+  - id: 3
+    clips:
+    - {fileID: 8300000, guid: 3b2eaf97c861ce2479cdd0984a8109b2, type: 3}
+    volume: 0.6
+    pitch: {x: 1, y: 1}
+    minInterval: 0.15
+    syncTime: -1
+    maxFitPitch: 1.15
+  - id: 4
+    clips:
+    - {fileID: 8300000, guid: 9b610c4da932948418aaf7181a369003, type: 3}
+    volume: 0.8
+    pitch: {x: 1, y: 1}
+    minInterval: 0.2
+    syncTime: 2.08
+    maxFitPitch: 1.15
+  - id: 5
+    clips:
+    - {fileID: 8300000, guid: 80ffd90299db0664da6dbf4c576df1b8, type: 3}
+    volume: 0.85
+    pitch: {x: 0.93, y: 1.07}
+    minInterval: 0.05
+    syncTime: -1
+    maxFitPitch: 1.15
+  - id: 100
+    clips:
+    - {fileID: 8300000, guid: 5616df174bb62a14bb4a35bfc55100c1, type: 3}
+    volume: 0.45
+    pitch: {x: 1, y: 1}
+    minInterval: 0
+    syncTime: -1
+    maxFitPitch: 1.15
