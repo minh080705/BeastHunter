@@ -1,11 +1,22 @@
 # Changelog
 
 Theo [Keep a Changelog](https://keepachangelog.com/vi/1.1.0/), phiên bản theo [SemVer](https://semver.org/lang/vi/)
-(tag `vX.Y.Z` — CI dùng tag để đánh số bản build Android).
+(tag `vX.Y.Z` = `BeastHunterBuild.Version` = số trên tên file APK).
 
 ## [Unreleased]
 
+## [0.2.0] — 2026-12-08
+
+Bản APK đầu tiên phát hành thử (GitHub Releases).
+
+### Fixed
+- Lợn lòi / gấu đứng im khi con mồi chạy sát tháp săn (đích đuổi ngoài NavMesh → chọn lại con mồi không có đường).
+- Lỗi đỏ trong Console do scene demo của gói Lux (chuyển ra `ThirdPartyUnused/`).
+
 ### Added
+- Menu **Beast Hunter ▸ Build ▸ Android APK** (`BeastHunterBuild`): Player Settings cố định, IL2CPP, ARM64 + ARMv7 → `Builds/Android/`.
+- `docs/BUILD.md`: hướng dẫn build APK, phát hành lên GitHub Releases, cài trên điện thoại.
+- Nguồn âm thanh (Pixabay) trong CREDITS.md.
 - Git + Git LFS, `.gitignore` / `.gitattributes` chuẩn Unity, GitHub Actions (GameCI: EditMode tests).
 - Assembly definitions: `BeastHunter.Runtime`, `BeastHunter.DebugTools`, `BeastHunter.Editor`, `BeastHunter.Tests.EditMode`.
 - `LevelDatabase` (Resources/LevelDatabase.asset): bảng màn chỉnh trong Inspector.

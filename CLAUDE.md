@@ -34,6 +34,7 @@ D:\Unity Projects\Beast Hunter\        (Unity 6000.6.9f1, URP 17.6, Animation Ri
   Assets/
     Art/Characters/Hunter/     # Hunter.fbx, Hunter_Palette.png, Materials/M_*.mat (URP Simple Lit)
     Art/Weapons/               # Rifle.fbx, Bow.fbx, Arrow.fbx, Materials/ (M_Leather, M_Bone dùng chung với nhân vật)
+    Editor/BeastHunterBuild.cs # menu Beast Hunter ▸ Build ▸ Android APK: Player Settings cố định (com.minh080705.beasthunter, IL2CPP, ARM64+ARMv7), Version = CHANGELOG = tag git → Builds/Android/ (docs/BUILD.md)
     Editor/BeastHunterSetup.cs # menu Beast Hunter ▸ Setup Project (URP, import Humanoid, prefab, scene) — GHI ĐÈ Main.unity
                                # + menu Refresh Character Materials (chỉ tạo/cập nhật M_*.mat + remap, không đụng prefab/scene)
     Editor/BeastHunterWeaponSetup.cs # menu Beast Hunter ▸ Setup Weapons (import vũ khí, prefab; không đụng Main.unity)

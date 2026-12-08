@@ -12,6 +12,9 @@ stealing your prey.
 
 > 🇻🇳 Tiếng Việt: [README.vi.md](README.vi.md)
 
+**▶ Play it:** download the Android APK from [Releases](https://github.com/minh080705/BeastHunter/releases/latest)
+(Android 8.0+, allow "Install unknown apps"). Build it yourself: [docs/BUILD.md](docs/BUILD.md).
+
 ![Hunter character — Blender renders](docs/media/hunter_turnaround.png)
 
 | Bow aim — draw strength ring, distance, target colour | Slow-motion kill cam |
@@ -67,6 +70,7 @@ the `Co-Authored-By` trailers. Design decisions, measurements and conventions li
    ground has no animals / vegetation.
 3. Open with Unity **6000.6.9f1** (+ Android Build Support), run **Beast Hunter ▸ Setup Animals**, then **Setup Hunt Scene**.
 4. Open `Assets/Scenes/Hunt.unity` and press Play (portrait 9:16 Game view). Pick a level via **Beast Hunter ▸ Levels**.
+5. Build an APK: **Beast Hunter ▸ Build ▸ Android APK** → `Builds/Android/` (details: [docs/BUILD.md](docs/BUILD.md)).
 
 ## Project layout
 

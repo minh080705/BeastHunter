@@ -44,6 +44,11 @@ Tìm trên [Unity Asset Store](https://assetstore.unity.com) theo nhà phát hà
 
 Repo chỉ chứa material URP / prefab / scene **tham chiếu** tới các package này, không chứa file gốc của chúng.
 
+## Build APK / phát hành
+
+Menu **Beast Hunter ▸ Build ▸ Android APK** → `Builds/Android/BeastHunter-v<phiên bản>.apk`. Hướng dẫn đầy đủ (GitHub Releases,
+cài trên điện thoại): [docs/BUILD.md](docs/BUILD.md).
+
 ## Cấu trúc
 
 ```

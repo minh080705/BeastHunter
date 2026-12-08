@@ -43,6 +43,7 @@ Repo game **Beast Hunter** (Unity 6000.6.9f1, URP mobile, Android dọc) — ph�
 - Editor đóng: test `Unity.exe -batchmode -projectPath . -runTests -testPlatform EditMode -testResults results.xml`;
   chơi tự động `-executeMethod BeastHunterHuntSetup.Capture -bhHunt -bhAuto -bhLevel N` (xem CLAUDE.md mục Kiểm tra tự động).
 - CI (GitHub Actions + GameCI) chạy EditMode tests mỗi push.
+- Build APK: menu **Beast Hunter ▸ Build ▸ Android APK** hoặc `-executeMethod BeastHunterBuild.BuildApkBatch` (Editor đóng); phiên bản = `BeastHunterBuild.Version` = CHANGELOG = tag git. Xem [docs/BUILD.md](docs/BUILD.md).
 
 ## Quy tắc làm việc
 - Mỗi việc xong = 1 commit nhỏ, tiêu đề tiếng Anh; chỉ push khi người dùng bảo. Không tạo thư mục backup — dùng git.

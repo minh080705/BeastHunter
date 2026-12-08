@@ -29,14 +29,15 @@ their materials), never their source meshes, textures or animations.
 
 | File (`Assets/Audio/`) | Source | License |
 |---|---|---|
-| `SFX/GunShot.wav` | _to be filled in_ | _to be confirmed_ |
-| `SFX/BowShot.wav` | _to be filled in_ | _to be confirmed_ |
-| `SFX/ScopeZoomIn.wav` | _to be filled in_ | _to be confirmed_ |
-| `SFX/Reload.wav` | _to be filled in_ | _to be confirmed_ |
-| `SFX/AnimalHit.wav` | _to be filled in_ | _to be confirmed_ |
-| `Music/Music1.ogg` | _to be filled in_ | _to be confirmed_ |
+| `SFX/GunShot.wav` | [Pixabay](https://pixabay.com/sound-effects/) | [Pixabay Content License](https://pixabay.com/service/license-summary/) |
+| `SFX/BowShot.wav` | [Pixabay](https://pixabay.com/sound-effects/) | [Pixabay Content License](https://pixabay.com/service/license-summary/) |
+| `SFX/ScopeZoomIn.wav` | [Pixabay](https://pixabay.com/sound-effects/) | [Pixabay Content License](https://pixabay.com/service/license-summary/) |
+| `SFX/Reload.wav` | [Pixabay](https://pixabay.com/sound-effects/) | [Pixabay Content License](https://pixabay.com/service/license-summary/) |
+| `SFX/AnimalHit.wav` | [Pixabay](https://pixabay.com/sound-effects/) | [Pixabay Content License](https://pixabay.com/service/license-summary/) |
+| `Music/Music1.ogg` | [Pixabay](https://pixabay.com/music/) | [Pixabay Content License](https://pixabay.com/service/license-summary/) |
 
-Files are normalised with `Tools/prepare_sfx.py`; the originals are not stored in the repository.
+All audio was downloaded from Pixabay (free for commercial use, attribution not required) and normalised with
+`Tools/prepare_sfx.py`; the files are included only as part of the game, not offered as a standalone sound library.
 
 ## Tools
 
