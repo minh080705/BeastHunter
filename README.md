@@ -58,7 +58,7 @@ blender/              script dựng nhân vật / vũ khí (.blend, FBX)
 Tools/                script Python: chuẩn hoá âm thanh, báo cáo chuyển động
 ```
 
-Chi tiết thiết kế, quy ước toạ độ, số liệu đã đo: xem [CLAUDE.md](CLAUDE.md).
+Chi tiết thiết kế, quy ước toạ độ, số liệu đã đo: xem [CLAUDE.md](CLAUDE.md). AI agent: đọc [AGENTS.md](AGENTS.md) (tóm tắt) rồi CLAUDE.md.
 
 ## Chỉnh dữ liệu
 
