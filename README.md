@@ -1,6 +1,5 @@
 # Beast Hunter
 
-[![CI](https://github.com/minh080705/BeastHunter/actions/workflows/ci.yml/badge.svg)](https://github.com/minh080705/BeastHunter/actions/workflows/ci.yml)
 ![Unity](https://img.shields.io/badge/Unity-6000.6-black?logo=unity)
 ![Platform](https://img.shields.io/badge/platform-Android%20(portrait)-3DDC84?logo=android&logoColor=white)
 ![License](https://img.shields.io/badge/code-MIT-blue)
@@ -85,7 +84,7 @@ Tools/                  Python: audio normalisation, motion GIF / report generat
 ## Tests & CI
 
 - Unity: **Window ▸ General ▸ Test Runner ▸ EditMode ▸ Run All**.
-- GitHub Actions runs the EditMode tests on every push / PR via [GameCI](https://game.ci). It needs the repository secrets
+- A GitHub Actions workflow runs the EditMode tests via [GameCI](https://game.ci) (currently manual-only, Actions ▸ CI ▸ Run workflow, while CI licensing for Unity 6 Personal is sorted out). It needs the repository secrets
   `UNITY_LICENSE`, `UNITY_EMAIL`, `UNITY_PASSWORD`; without them the test job is skipped (not failed).
   No APK is built in CI because the third-party packages are not in the repository.
 

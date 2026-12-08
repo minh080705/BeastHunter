@@ -1,13 +1,14 @@
-# CI: chạy EditMode tests mỗi push / PR. Không build APK: repo public không chứa package Asset Store (Assets/ThirdParty),
+# CI: chạy EditMode tests — TẠM chỉ chạy tay (Actions ▸ CI ▸ Run workflow): license Personal .ulf bị máy chủ Unity
+# từ chối trên CI ("TimeStamp validation failed", Unity 6000.6). Sửa được license thì bật lại push / pull_request. Không build APK: repo public không chứa package Asset Store (Assets/ThirdParty),
 # thiếu chúng thì bản build thiếu thú / cây — build trên máy có đủ package.
 # Cần 3 secret (Settings ▸ Secrets and variables ▸ Actions): UNITY_LICENSE (nội dung file .ulf), UNITY_EMAIL, UNITY_PASSWORD.
 # Hướng dẫn lấy license: https://game.ci/docs/github/activation
 name: CI
 
 on:
-  push:
-    branches: [main]
-  pull_request:
+  # push:
+  #   branches: [main]
+  # pull_request:
   workflow_dispatch:
 
 concurrency:
