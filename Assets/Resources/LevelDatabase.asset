@@ -1,0 +1,215 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 908bb3d94dbf47e2b55de49be42116a6, type: 3}
+  m_Name: LevelDatabase
+  m_EditorClassIdentifier: BeastHunter.Runtime::BeastHunter.Game.LevelDatabase
+  levels:
+  - title: 'First Hunt'
+    killGoal: 3
+    deer: 1
+    horse: 0.5
+    tiger: 0
+    babies: 0
+    traps: 0
+    bossAfter: -1
+    boars: 0
+    bears: 0
+    predatorDelay: 8
+    predatorsOnly: 0
+    rule: 'Hold to aim, let go to shoot'
+    near: 14
+    far: 28
+    edgeChance: 0
+    layout: -1
+    tutorial: 1
+    minAlive: 3
+    maxAlive: 4
+  - title: 'Meadow'
+    killGoal: 3
+    deer: 1
+    horse: 0.6
+    tiger: 0
+    babies: 0
+    traps: 0
+    bossAfter: -1
+    boars: 0
+    bears: 0
+    predatorDelay: 8
+    predatorsOnly: 0
+    rule: 'Shoot the head for a quick kill'
+    near: 15
+    far: 31
+    edgeChance: 0.05
+    layout: -1
+    tutorial: 0
+    minAlive: 3
+    maxAlive: 4
+  - title: 'Far Field'
+    killGoal: 4
+    deer: 1
+    horse: 0.6
+    tiger: 0.15
+    babies: 0
+    traps: 0
+    bossAfter: -1
+    boars: 0
+    bears: 0
+    predatorDelay: 8
+    predatorsOnly: 0
+    rule: 'Tigers need 3 hits'
+    near: 20
+    far: 41
+    edgeChance: 0.12
+    layout: -1
+    tutorial: 0
+    minAlive: 3
+    maxAlive: 4
+  - title: 'Babies'
+    killGoal: 4
+    deer: 1
+    horse: 0.5
+    tiger: 0.2
+    babies: 1
+    traps: 0
+    bossAfter: -1
+    boars: 0
+    bears: 0
+    predatorDelay: 8
+    predatorsOnly: 0
+    rule: 'Don''t shoot the baby deer'
+    near: 25
+    far: 51
+    edgeChance: 0.2
+    layout: -1
+    tutorial: 0
+    minAlive: 3
+    maxAlive: 4
+  - title: 'Forest'
+    killGoal: 5
+    deer: 1
+    horse: 0.6
+    tiger: 0.3
+    babies: 0
+    traps: 0
+    bossAfter: -1
+    boars: 0
+    bears: 0
+    predatorDelay: 8
+    predatorsOnly: 0
+    rule: 'Hurt animals run away. Be quick!'
+    near: 30
+    far: 61
+    edgeChance: 0.27
+    layout: -1
+    tutorial: 0
+    minAlive: 3
+    maxAlive: 4
+  - title: 'Boss Tiger'
+    killGoal: 3
+    deer: 1
+    horse: 0.5
+    tiger: 0.3
+    babies: 1
+    traps: 1
+    bossAfter: 2
+    boars: 0
+    bears: 0
+    predatorDelay: 8
+    predatorsOnly: 0
+    rule: 'Shoot the rope to drop the log'
+    near: 35
+    far: 70
+    edgeChance: 0.35
+    layout: -1
+    tutorial: 0
+    minAlive: 3
+    maxAlive: 4
+  - title: 'Boar Attack'
+    killGoal: 3
+    deer: 0
+    horse: 0
+    tiger: 0
+    babies: 2
+    traps: 0
+    bossAfter: -1
+    boars: 1
+    bears: 0
+    predatorDelay: 4
+    predatorsOnly: 1
+    rule: 'Shoot the boar to save the babies'
+    near: 40
+    far: 80
+    edgeChance: 0.42
+    layout: -1
+    tutorial: 0
+    minAlive: 3
+    maxAlive: 4
+  - title: 'Tigers'
+    killGoal: 5
+    deer: 0.6
+    horse: 0.4
+    tiger: 1
+    babies: 1
+    traps: 0
+    bossAfter: -1
+    boars: 0
+    bears: 0
+    predatorDelay: 8
+    predatorsOnly: 0
+    rule: 'Lots of tigers: aim for the head'
+    near: 45
+    far: 90
+    edgeChance: 0.5
+    layout: -1
+    tutorial: 0
+    minAlive: 3
+    maxAlive: 4
+  - title: 'Bear Thief'
+    killGoal: 5
+    deer: 1
+    horse: 0.7
+    tiger: 0.2
+    babies: 0
+    traps: 0
+    bossAfter: -1
+    boars: 0
+    bears: 1
+    predatorDelay: 2.5
+    predatorsOnly: 0
+    rule: 'Don''t let the bear steal your prey'
+    near: 50
+    far: 100
+    edgeChance: 0.55
+    layout: -1
+    tutorial: 0
+    minAlive: 3
+    maxAlive: 4
+  - title: 'Tiger King'
+    killGoal: 5
+    deer: 1
+    horse: 0.6
+    tiger: 0.4
+    babies: 1
+    traps: 1
+    bossAfter: 4
+    boars: 1
+    bears: 0
+    predatorDelay: 10
+    predatorsOnly: 0
+    rule: 'Save the baby from the boar'
+    near: 55
+    far: 110
+    edgeChance: 0.6
+    layout: -1
+    tutorial: 0
+    minAlive: 3
+    maxAlive: 4

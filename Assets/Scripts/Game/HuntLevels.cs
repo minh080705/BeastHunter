@@ -10,8 +10,8 @@ namespace BeastHunter.Game
         public string title;
         [Tooltip("Số thú phải hạ (màn có trùm: tính cả Hổ Chúa).")]
         public int killGoal = 5;
-        [Tooltip("Tổng số đạn / tên của màn (cả băng đầu). Hết mà chưa đủ thú = thua. 0 = không giới hạn.")]
-        public int ammo = 10;
+        [Tooltip("Tổng số đạn / tên của màn (cả băng đầu). Hết mà chưa đủ thú = thua. 0 = không giới hạn. Tính bằng HuntLevels.AmmoFor, không lưu trong asset.")]
+        [NonSerialized] public int ammo = 10;
         [Tooltip("Tỉ lệ xuất hiện từng loài (theo tên prefab).")]
         public float deer = 1f, horse = 0.6f, tiger = 0.3f;
         [Tooltip("Số thú non (cần bảo vệ) tối đa cùng lúc trên bãi.")]
@@ -41,9 +41,9 @@ namespace BeastHunter.Game
         [Tooltip("Thú thường trên bãi: ít hơn minAlive thì thả ngay (đầu ván cũng thả chừng này con, đứng sẵn trong tầm nhìn); tối đa maxAlive.")]
         public int minAlive = 3, maxAlive = 4;
         [Tooltip("Hệ số tốc độ chạy trốn (tính bằng HuntLevels.FleeSpeedFor: 0.4 ở màn 1 → 1 ở màn 10).")]
-        public float fleeSpeed = 1f;
+        [NonSerialized] public float fleeSpeed = 1f;
         [Tooltip("Thú không tự rời bãi (vẫn chạy trốn khi bị bắn) — màn 1–5 (HuntLevels.StayFor).")]
-        public bool stay;
+        [NonSerialized] public bool stay;
 
         public bool HasBoss => bossAfter >= 0;
 
@@ -67,41 +67,30 @@ namespace BeastHunter.Game
         const string Key = "bh_level";
 
         /// <summary>
-        /// 10 màn, độ khó tăng rất nhẹ: thú ra xa dần (near / far — màn 1–2 sát bệ ~14–31 m, rồi tăng đều mỗi màn +5 / +10 m tới
-        /// 55–110 m ở màn 10; thú xuất hiện VÀ đi lại trong khoảng này), số thú cần hạ tăng dần, rồi mới tới Hổ Chúa, lợn lòi, gấu.
-        /// edgeChance (thú đi ra từ bìa rừng ~65–105 m rồi đi dần vào) cũng tăng đều 0 → 0.6.
+        /// Các màn, đọc từ Assets/Resources/LevelDatabase.asset (<see cref="LevelDatabase"/> — chỉnh trong Inspector). Độ khó tăng
+        /// rất nhẹ: thú ra xa dần (near / far), số thú tăng dần, rồi mới tới Hổ Chúa, lợn lòi, gấu.
         /// Số đạn KHÔNG ghi tay mà tính bằng <see cref="AmmoFor"/>: 5 × số thú ở màn 1, giảm đều còn 3 × ở màn 10; Hổ Chúa máu
         /// gấp 3 thú thường → tính 3 phần đạn, lợn lòi 1 phần, gấu (máu gấp đôi) 2 phần.
         /// </summary>
-        public static readonly LevelDef[] All = Auto(new[]
+        public static LevelDef[] All => all ??= Load();
+        static LevelDef[] all;
+
+        /// <summary>Bỏ bộ nhớ đệm (asset vừa sửa) — lần đọc sau nạp lại.</summary>
+        public static void Reload() => all = null;
+
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        static void ResetStatics() { all = null; cliRead = false; cliOverride = null; }   // khi tắt Domain Reload
+
+        static LevelDef[] Load()
         {
-            // 1 — hướng dẫn: thú gần, ít con, không hổ
-            new LevelDef { title = "First Hunt", killGoal = 3, deer = 1f, horse = 0.5f, tiger = 0f, near = 14f, far = 28f, edgeChance = 0f,
-                           tutorial = true, rule = "Hold to aim, let go to shoot" },
-            new LevelDef { title = "Meadow", killGoal = 3, deer = 1f, horse = 0.6f, tiger = 0f, near = 15f, far = 31f, edgeChance = 0.05f,
-                           rule = "Shoot the head for a quick kill" },
-            new LevelDef { title = "Far Field", killGoal = 4, deer = 1f, horse = 0.6f, tiger = 0.15f, near = 20f, far = 41f, edgeChance = 0.12f,
-                           rule = "Tigers need 3 hits" },
-            new LevelDef { title = "Babies", killGoal = 4, deer = 1f, horse = 0.5f, tiger = 0.2f, babies = 1, near = 25f, far = 51f,
-                           edgeChance = 0.2f, rule = "Don't shoot the baby deer" },
-            new LevelDef { title = "Forest", killGoal = 5, deer = 1f, horse = 0.6f, tiger = 0.3f, near = 30f, far = 61f, edgeChance = 0.27f,
-                           rule = "Hurt animals run away. Be quick!" },
-            // 6 — trùm đầu tiên (bẫy khúc gỗ chỉ có ở màn trùm)
-            new LevelDef { title = "Boss Tiger", killGoal = 3, deer = 1f, horse = 0.5f, tiger = 0.3f, babies = 1, traps = 1, bossAfter = 2,
-                           near = 35f, far = 70f, edgeChance = 0.35f, rule = "Shoot the rope to drop the log" },
-            // 7 — lợn lòi săn thú non: bắn lợn lòi trước khi nó húc chết thú non (hạ lợn lòi được tính)
-            new LevelDef { title = "Boar Attack", killGoal = 3, deer = 0f, horse = 0f, tiger = 0f, babies = 2, boars = 1, predatorDelay = 4f,
-                           predatorsOnly = true,
-                           near = 40f, far = 80f, edgeChance = 0.42f, rule = "Shoot the boar to save the babies" },
-            new LevelDef { title = "Tigers", killGoal = 5, deer = 0.6f, horse = 0.4f, tiger = 1f, babies = 1, near = 45f, far = 90f,
-                           edgeChance = 0.5f, rule = "Lots of tigers: aim for the head" },
-            // 9 — gấu cướp mồi: con gấu giết không tính — hạ con mồi trước gấu, hoặc hạ luôn gấu (tính 1 con)
-            new LevelDef { title = "Bear Thief", killGoal = 5, deer = 1f, horse = 0.7f, tiger = 0.2f, bears = 1, predatorDelay = 2.5f,
-                           near = 50f, far = 100f, edgeChance = 0.55f, rule = "Don't let the bear steal your prey" },
-            // 10 — trùm cuối: Hổ Chúa + lợn lòi + thú non
-            new LevelDef { title = "Tiger King", killGoal = 5, deer = 1f, horse = 0.6f, tiger = 0.4f, babies = 1, boars = 1, predatorDelay = 10f,
-                           traps = 1, bossAfter = 4, near = 55f, far = 110f, edgeChance = 0.6f, rule = "Save the baby from the boar" },
-        });
+            var db = Resources.Load<LevelDatabase>(LevelDatabase.ResourceName);
+            if (db == null || db.levels == null || db.levels.Length == 0)
+            {
+                Debug.LogError($"[HuntLevels] Thiếu Resources/{LevelDatabase.ResourceName}.asset — dùng 1 màn mặc định.");
+                return Prepare(new[] { new LevelDef { title = "Hunt", killGoal = 3 } });
+            }
+            return Prepare(db.levels);
+        }
 
         /// <summary>
         /// Nhiệm vụ chính trên thẻ sảnh (tiếng Anh đơn giản, IN HOA): "HUNT 3 ANIMALS"; màn có trùm: "HUNT 2 ANIMALS" +
@@ -144,7 +133,8 @@ namespace BeastHunter.Game
             d.stay = StayFor(index);
         }
 
-        static LevelDef[] Auto(LevelDef[] list)
+        /// <summary>Điền số tính bằng công thức (đạn, tốc độ chạy trốn, ở lại bãi) theo thứ tự màn.</summary>
+        public static LevelDef[] Prepare(LevelDef[] list)
         {
             for (int i = 0; i < list.Length; i++)
             {
