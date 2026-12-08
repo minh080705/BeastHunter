@@ -15,7 +15,11 @@ stealing your prey.
 
 **🎬 Gameplay video (33 s):** [BeastHunter-gameplay.mp4](https://github.com/minh080705/BeastHunter/releases/download/v0.2.0/BeastHunter-gameplay.mp4)
 
-<a href="https://github.com/minh080705/BeastHunter/releases/download/v0.2.0/BeastHunter-gameplay.mp4"><img src="docs/media/demo_scope_headshot.gif" width="270" alt="Rifle scope headshot on a tiger — click for the full gameplay video"></a>
+| Rifle scope — headshot on a tiger | Last kill → level complete | Bow vs. the bear thief |
+|:---:|:---:|:---:|
+| <a href="https://github.com/minh080705/BeastHunter/releases/download/v0.2.0/BeastHunter-gameplay.mp4"><img src="docs/media/demo_scope_headshot.gif" width="240" alt="Rifle scope headshot on a tiger"></a> | <a href="https://github.com/minh080705/BeastHunter/releases/download/v0.2.0/BeastHunter-gameplay.mp4"><img src="docs/media/demo_level_complete.gif" width="240" alt="Last animal down, LEVEL COMPLETED with stars"></a> | <a href="https://github.com/minh080705/BeastHunter/releases/download/v0.2.0/BeastHunter-gameplay.mp4"><img src="docs/media/demo_bow_bear.gif" width="240" alt="Shooting arrows at a bear attacking a horse"></a> |
+
+<sub>Click any clip for the full video.</sub>
 
 ![Hunter character — Blender renders](docs/media/hunter_turnaround.png)
 
