@@ -361,6 +361,13 @@ namespace BeastHunter.Animals
             }
         }
 
+        /// <summary>Tính đường tới điểm gần nhất trên NavMesh quanh <paramref name="p"/> (đích ngoài NavMesh thì CalculatePath hỏng).</summary>
+        bool HuntPath(Vector3 p)
+        {
+            if (NavMesh.SamplePosition(p, out var h, 4f, NavMesh.AllAreas)) p = h.position;
+            return GoTo(p);
+        }
+
         bool GoTo(Vector3 dest)
         {
             repaths = 0;
@@ -399,6 +406,8 @@ namespace BeastHunter.Animals
 
         AnimalAI giveUpOn;
         float giveUpUntil;
+        float chaseStart;       // lúc bắt đầu đuổi con mồi hiện tại (không reset khi chọn lại đúng con đó)
+        float pathFailTime;     // bao lâu liền không tính được đường tới con mồi
 
         AnimalAI PickPrey()
         {
@@ -426,6 +435,7 @@ namespace BeastHunter.Animals
             if (!IsPredator || State == AnimalState.Dead) return false;
             var p = PickPrey();
             if (p == null) return false;
+            if (p != prey) { chaseStart = Time.time; pathFailTime = 0f; }
             prey = p;
             charging = alarmed = announced = false;
             feeding = false;
@@ -444,7 +454,7 @@ namespace BeastHunter.Animals
         void UpdateHunt(float dt)
         {
             if (prey == null || prey.State == AnimalState.Dead || prey.removed) { LostPrey(); return; }
-            if (stateTime > giveUpTime)   // đuổi mãi không kịp: bỏ con này một lúc
+            if (Time.time - chaseStart > giveUpTime)   // đuổi mãi không kịp: bỏ con này một lúc
             {
                 giveUpOn = prey;
                 giveUpUntil = Time.time + 15f;
@@ -468,9 +478,19 @@ namespace BeastHunter.Animals
             {
                 repathTimer = 0.35f;
                 var lead = prey.transform.position + prey.Velocity * 0.4f;   // đón đầu một chút
-                if (!GoTo(lead) && !GoTo(prey.transform.position)) { LostPrey(); return; }
+                // Điểm đích phải nằm trên NavMesh: con mồi chạy sát tháp săn (NavMesh chừa trống quanh bệ) / sát mép thì điểm
+                // đón đầu rơi ra ngoài → CalculatePath hỏng. Trước đây hỏng là LostPrey → chọn lại đúng con đó → đứng im mãi.
+                if (HuntPath(lead) || HuntPath(prey.transform.position)) pathFailTime = 0f;
+                else cornerCount = 0;   // chưa có đường: lái thẳng vào con mồi (bên dưới), thử lại lần sau
             }
-            if (Steer(dt)) repathTimer = 0f;
+            if (cornerCount < 2 && (pathFailTime += dt) > 2.5f)   // mãi không có đường: bỏ con này một lúc, săn con khác
+            {
+                giveUpOn = prey;
+                giveUpUntil = Time.time + 6f;
+                LostPrey();
+                return;
+            }
+            if (cornerCount >= 2 && Steer(dt)) repathTimer = 0f;
             // sát con mồi (path đã hết góc): lái thẳng vào nó
             if (cornerCount < 2 || dist < 4f * Scale)
             {
@@ -530,7 +550,7 @@ namespace BeastHunter.Animals
                 if (!TryHunt()) Wander();
                 return;
             }
-            if (prey != null && !prey.removed) { SetState(AnimalState.Hunt); repathTimer = 0f; return; }   // chưa chết: đuổi tiếp
+            if (prey != null && !prey.removed) { SetState(AnimalState.Hunt); repathTimer = 0f; chaseStart = Time.time; return; }   // chưa chết: đuổi tiếp
             LostPrey();
         }
 
