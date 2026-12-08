@@ -15,6 +15,10 @@ stealing your prey.
 **▶ Play it:** download the Android APK from [Releases](https://github.com/minh080705/BeastHunter/releases/latest)
 (Android 8.0+, allow "Install unknown apps"). Build it yourself: [docs/BUILD.md](docs/BUILD.md).
 
+**🎬 Gameplay video (33 s):** [BeastHunter-gameplay.mp4](https://github.com/minh080705/BeastHunter/releases/download/v0.2.0/BeastHunter-gameplay.mp4)
+
+<a href="https://github.com/minh080705/BeastHunter/releases/download/v0.2.0/BeastHunter-gameplay.mp4"><img src="docs/media/demo_scope_headshot.gif" width="270" alt="Rifle scope headshot on a tiger — click for the full gameplay video"></a>
+
 ![Hunter character — Blender renders](docs/media/hunter_turnaround.png)
 
 | Bow aim — draw strength ring, distance, target colour | Slow-motion kill cam |

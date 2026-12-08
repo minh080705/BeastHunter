@@ -6,6 +6,9 @@ Game **hyper casual bắn tỉa màn dọc** (Unity 6, URP mobile): thợ săn c
 **giữ** nút để ngắm (ống ngắm / kéo dây cung), **thả** để bắn. 10 màn tăng độ khó nhẹ: thú non cần bảo vệ, bẫy khúc gỗ,
 Hổ Chúa, lợn lòi săn thú non, gấu cướp mồi.
 
+**🎬 Video gameplay (33 s):** [BeastHunter-gameplay.mp4](https://github.com/minh080705/BeastHunter/releases/download/v0.2.0/BeastHunter-gameplay.mp4)
+· **▶ Tải APK:** [Releases](https://github.com/minh080705/BeastHunter/releases/latest)
+
 | | |
 |---|---|
 | Engine | Unity **6000.6.9f1**, URP 17.6, Animation Rigging 6.6, Test Framework 1.8 |
