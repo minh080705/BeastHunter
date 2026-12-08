@@ -21,12 +21,6 @@ stealing your prey.
 
 ![Hunter character — Blender renders](docs/media/hunter_turnaround.png)
 
-| Bow aim — draw strength ring, distance, target colour | Slow-motion kill cam |
-|---|---|
-| ![Bow aiming](docs/media/gameplay_bow.png) | ![Kill cam](docs/media/killcam_horse.png) ![Boss Tiger kill cam](docs/media/killcam_boss.png) |
-
-<sub>Development captures; the current build uses a newer lobby / HUD layout.</sub>
-
 ## Highlights
 
 **Character pipeline — 100% procedural in Blender (Python `bpy`)**
